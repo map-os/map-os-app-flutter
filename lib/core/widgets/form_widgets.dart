@@ -6,7 +6,12 @@ import '../utils/formatters.dart';
 
 /// Agrupa campos de formulário em um card com título.
 class FormSection extends StatelessWidget {
-  const FormSection({super.key, required this.title, required this.children, this.icon});
+  const FormSection({
+    super.key,
+    required this.title,
+    required this.children,
+    this.icon,
+  });
 
   final String title;
   final IconData? icon;
@@ -94,14 +99,16 @@ class AppTextField extends StatelessWidget {
       keyboardType: maxLines > 1 ? TextInputType.multiline : keyboardType,
       inputFormatters: inputFormatters,
       maxLines: obscure ? 1 : maxLines,
-      minLines: maxLines > 1 ? 3 : 1,
+      minLines: maxLines > 1 ? (maxLines >= 3 ? 3 : maxLines) : 1,
       obscureText: obscure,
       readOnly: readOnly,
       onTap: onTap,
       onChanged: onChanged,
       autofillHints: autofillHints,
       textCapitalization: textCapitalization,
-      textInputAction: textInputAction ?? (maxLines > 1 ? TextInputAction.newline : TextInputAction.next),
+      textInputAction:
+          textInputAction ??
+          (maxLines > 1 ? TextInputAction.newline : TextInputAction.next),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -115,7 +122,12 @@ class AppTextField extends StatelessWidget {
 
 /// Campo de data com seletor nativo; valor exibido em dd/MM/yyyy.
 class DateField extends StatelessWidget {
-  const DateField({super.key, required this.label, required this.value, required this.onChanged});
+  const DateField({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.onChanged,
+  });
 
   final String label;
   final DateTime? value;
@@ -176,7 +188,10 @@ class PickerField extends StatelessWidget {
           prefixIcon: icon == null ? null : Icon(icon),
           suffixIcon: const Icon(Icons.unfold_more_rounded),
         ),
-        child: hasValue ? Text(value!, maxLines: 1, overflow: TextOverflow.ellipsis) : null,
+        child:
+            hasValue
+                ? Text(value!, maxLines: 1, overflow: TextOverflow.ellipsis)
+                : null,
       ),
     );
   }
